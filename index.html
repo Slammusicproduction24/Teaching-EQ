@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SLAM MUSIC PRODUCTION TEACHING EQ</title>
+<meta name="theme-color" content="#090b11">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090b11;--p:#12151f;--l:#252a3c;--t:#e8ebf4;--m:#7d86a0;--a:#35e0ff;--r:#ff3b4e;--g:#4dff9a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1a2138,var(--bg));color:var(--t);font:13px Inter,system-ui,sans-serif;min-height:100vh;padding:10px}
+button,select{font:inherit;color:var(--t);background:#1b2030;border:1px solid var(--l);border-radius:8px;padding:7px 12px;cursor:pointer;transition:.15s}
+button:hover{border-color:var(--a)}button:focus-visible,input:focus-visible{outline:2px solid var(--a)}
+button.on{background:var(--a);color:#021018;border-color:var(--a);font-weight:600}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--p);border:1px solid var(--l);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.logo{font-weight:800;font-size:17px;letter-spacing:.5px;background:linear-gradient(90deg,var(--a),#ff4fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+#drop{flex:1;min-width:220px;border:1px dashed #3a4262;border-radius:10px;padding:7px 12px;display:flex;gap:10px;align-items:center;color:var(--m)}
+#drop.over{border-color:var(--a);background:#35e0ff18}
+#fname{color:var(--g);font-weight:600;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#seek{flex:1;min-width:140px;accent-color:var(--a)}
+#time{font-variant-numeric:tabular-nums;color:var(--m);min-width:90px}
+.gw{position:relative;background:var(--p);border:1px solid var(--l);border-radius:14px;box-shadow:0 0 40px #35e0ff10;margin-bottom:10px}
+#cv{width:100%;height:min(52vh,460px);min-height:260px;display:block;touch-action:none;cursor:crosshair}
+#tip{position:absolute;pointer-events:none;background:#000c;border:1px solid var(--a);border-radius:6px;padding:4px 8px;font-size:12px;display:none;white-space:nowrap}
+.qrow{display:flex;gap:8px;align-items:center;padding:4px 14px 10px;color:var(--m)}
+.qrow input{width:160px;accent-color:var(--a)}
+.bot{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+@media(max-width:820px){.bot{grid-template-columns:1fr}}
+.card{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:12px 14px}
+h4{margin:0 0 8px;font-size:12px;color:var(--m);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.z{border-left:4px solid var(--c)}
+button:disabled,select:disabled{opacity:.4;cursor:not-allowed}button:disabled:hover{border-color:var(--l)}
+.z.hint{box-shadow:0 0 10px var(--c);background:#232a40}
+#coach{margin-top:6px;line-height:1.5;color:#cfd5e6}#coach b{color:var(--a)}#coach h3{margin:0 0 4px;font-size:16px;color:var(--c)}
+#meter{width:100%;height:16px;border-radius:6px;background:#0007;display:block}
+#warn{color:var(--r);font-weight:700;min-height:18px;margin:6px 0}
+input[type=range]{width:100%;accent-color:var(--a)}
+.big button{flex:1;font-size:15px;font-weight:700;padding:12px 4px}
+#knobw{text-align:center;width:130px}#knob{width:110px;height:110px;margin:0 auto;cursor:grab;touch-action:none;user-select:none;border-radius:50%}
+#knob:active{cursor:grabbing}#knob svg{width:100%;height:100%;filter:drop-shadow(0 0 8px #35e0ff30)}
+.kl{display:flex;justify-content:space-between;font-size:11px;color:var(--m);padding:0 6px}#kv{font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+#qw{text-align:center;width:150px}#qknob{width:130px;height:130px;margin:0 auto;cursor:grab;touch-action:none;user-select:none;border-radius:50%}
+#qknob:active{cursor:grabbing}#qknob svg{width:100%;height:100%;filter:drop-shadow(0 0 8px #ffd24d30)}#qvv{font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums;color:#ffd24d}
+#hpw,#lpw{text-align:center;width:150px}.fk{width:130px;height:130px;margin:0 auto;cursor:grab;touch-action:none;user-select:none;border-radius:50%}
+.fk:active{cursor:grabbing}.fk svg{width:100%;height:100%;filter:drop-shadow(0 0 8px #9aa4c030)}.fv{font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums;color:#c7d0ee}
+.knobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:10px}
+@media(max-width:560px){.knobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#knobw,#qw,#hpw,#lpw{display:flex;flex-direction:column;align-items:center;text-align:center;width:auto}
+#knob,#qknob,.fk{width:130px;height:130px;margin:0}
+.kl{width:130px}#kv,#qvv,.fv{min-height:18px;margin-top:2px}
+.bt{margin-top:6px;min-height:32px;display:flex;justify-content:center}
+#kt{color:var(--m);margin:0 0 8px}
+.notebtn{margin-left:auto;background:linear-gradient(135deg,#35e0ff22,#ff4fd822);border-color:#35e0ff88;font-weight:600}
+.notebtn:hover{box-shadow:0 0 14px #35e0ff55}
+.tagi{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600;color:#021018;background:var(--a);vertical-align:middle}
+.insnote{margin:6px 0;padding:7px 10px;border-left:3px solid var(--a);background:#35e0ff12;border-radius:0 8px 8px 0}
+.insnote.soft{border-left-color:var(--m);background:#ffffff08;color:var(--m)}
+#modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:#04060cd9;backdrop-filter:blur(6px)}
+#modal.open{display:flex;animation:fi .18s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.mc{position:relative;width:min(820px,100%);max-height:90vh;overflow:auto;background:linear-gradient(180deg,#171b2a,#0f121c);border:1px solid #35e0ff55;border-radius:18px;padding:26px 28px;box-shadow:0 0 60px #35e0ff22,0 20px 60px #000a}
+.mc h2{margin:0 0 4px;font-size:22px;font-weight:800;background:linear-gradient(90deg,var(--a),#ff4fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mc .sub{color:var(--m);margin:0 0 16px}
+.mc p{line-height:1.65;margin:0 0 12px;color:#d5dbee;font-size:14px}
+.mc h3{margin:18px 0 8px;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--a)}
+.mc ul{margin:0 0 12px;padding-left:20px;line-height:1.65;color:#d5dbee;font-size:14px}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}
+.ex div{background:#ffffff08;border:1px solid var(--l);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;color:#d5dbee}
+.ex b{display:block;color:#fff;font-size:14px;margin-bottom:2px}.ex em{color:var(--a);font-style:normal;font-weight:700}
+.mx{position:absolute;top:14px;right:14px;width:34px;height:34px;padding:0;border-radius:50%;font-size:16px}
+.tw{overflow:auto;border:1px solid var(--l);border-radius:12px}
+.mc table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+.mc th,.mc td{padding:7px 10px;text-align:center;border-bottom:1px solid #ffffff10;white-space:nowrap}
+.mc th{background:#1b2030;color:var(--m);font-weight:600;position:sticky;top:0}
+.mc td:first-child,.mc th:first-child{text-align:left;font-weight:600;color:#fff}
+.mc td.g{color:#6b7494}.mc td.i{color:var(--a);font-weight:600}
+.mc tr:last-child td{border-bottom:0}
+.mc .fine{font-size:12px;color:var(--m);margin:10px 0 0}
+#msg{color:#ffb84d;margin:0 0 8px;min-height:0}
+/* ---- Backdrop: soft sober lighting ---- */
+body{background:radial-gradient(900px 620px at 12% 8%,#35e0ff26,transparent 62%),radial-gradient(820px 600px at 92% 18%,#ff4fd820,transparent 62%),radial-gradient(1000px 700px at 55% 112%,#4b5cff26,transparent 60%),linear-gradient(160deg,#0a0d17,#0e1322 52%,#090b13);background-attachment:fixed}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:.55}
+body::before{width:46vw;height:46vw;left:-12vw;top:-14vw;background:#35e0ff1f;animation:drift1 34s ease-in-out infinite alternate}
+body::after{width:40vw;height:40vw;right:-10vw;bottom:-14vw;background:#ff4fd81a;animation:drift2 40s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(8vw,10vh) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-9vw,-8vh) scale(1.2)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+.stage{scrollbar-width:thin;scrollbar-color:#35e0ff55 transparent}
+/* ---- Wide screens: app is 75% wide, centered, and stretches to fill the height so nothing needs scrolling ---- */
+@media(min-width:1100px) and (min-height:640px){
+ body{padding:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+ .stage{width:75vw;height:96vh;padding:6px;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto}
+ .stage>*{flex:none}
+ .stage>.gw{flex:1 1 0;min-height:170px;display:flex;flex-direction:column}
+ .stage #cv{flex:1 1 0;height:0;min-height:0}
+ .stage #msg:empty{display:none}
+}
+@media(min-width:1100px) and (min-height:640px) and (max-height:1020px){ /* shorter screens: tighten spacing so the graph keeps room */
+ .stage .bar{padding:6px 12px;margin-bottom:6px}.stage .gw{margin-bottom:6px}.stage .bot{gap:8px}
+ .stage .card{padding:8px 12px}.stage #coach{margin-top:2px;line-height:1.35}
+ .stage .row{margin-bottom:5px}.stage .qrow{padding:2px 14px 6px}
+}
+/* ---- v3 wide screens: taller graph, compact trainer, tools merged into the header ---- */
+@media(min-width:1100px) and (min-height:640px){
+ .stage{width:min(92vw,max(78vw,1240px));height:97vh;padding:4px}
+ .stage>.gw{min-height:240px}
+ .stage .bar{padding:6px 12px;margin-bottom:6px;gap:8px}
+ .stage .logo{font-size:15px;white-space:nowrap}
+ .stage #drop{min-width:0;padding:4px 8px}.stage #fname{max-width:150px}
+ .stage #presets{width:130px;padding:6px 8px}
+ .stage .gw{margin-bottom:6px}
+ .stage .qrow{padding:2px 14px 6px;white-space:nowrap}.stage .qrow input{width:160px;flex:none}
+ .stage .bot{grid-template-columns:minmax(0,3fr) minmax(250px,1fr);gap:8px}
+ .stage .card{padding:8px 12px}
+ .stage #trainer{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto 1fr;
+  grid-template-areas:"h i" "z z" "t k" "c k";column-gap:16px;row-gap:6px}
+ #trainer>h4{grid-area:1/1;margin:0;align-self:center;z-index:1;pointer-events:none}
+ #trainer>#inst{grid-area:1/1/2/3;margin:0;justify-content:center;align-items:center;position:relative}
+ .stage #inst .notebtn{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0}
+ #trainer>#zones{grid-area:z;margin:0}
+ #trainer>#kt{grid-area:t;margin:0}
+ #trainer>.knobs{grid-area:k}
+ #trainer>#coach{grid-area:c;margin:0;font-size:12.5px;line-height:1.4}
+ .stage #coach h3{font-size:14px;margin:0 0 2px}
+ .stage #inst button,.stage #zones button{padding:4px 9px;font-size:12px}
+ .stage #inst,.stage #zones{gap:5px}
+ .stage #inst{padding:0 150px}
+ .stage .knobs{grid-template-columns:repeat(4,100px) auto;gap:0 8px;margin:0;align-content:start}
+ .stage #knob,.stage #qknob,.stage .fk{width:100px;height:100px}
+ .stage .kl{width:100px;font-size:10px}.stage #qsvg text{font-size:13px}
+ .stage .bt{margin-top:2px;min-height:24px}.stage .bt button{padding:3px 9px;font-size:11px}
+ .stage #kv,.stage #qvv,.stage .fv{font-size:12px;min-height:16px;margin-top:0}
+ .stage #swrow{grid-column:5!important;grid-row:1;margin:0!important;flex-direction:column;flex-wrap:nowrap;align-self:center;margin:0;gap:6px}
+ .stage #swrow button{width:92px;padding:6px 8px}
+ .stage .big button{padding:9px 4px}.stage #warn{margin:4px 0;min-height:16px}
+}
+</style></head><body>
+<div class="stage">
+<div class="bar">
+ <span class="logo">SLAM MUSIC PRODUCTION TEACHING EQ</span>
+ <label id="drop">Drop audio here
+  <button id="ubtn" type="button">Upload Audio</button>
+  <input id="file" type="file" accept=".mp3,.wav,.m4a,.ogg,.flac,audio/*" hidden>
+  <span id="fname">No file loaded</span></label>
+ <button id="undo" disabled title="Ctrl/Cmd+Z">↶ Undo</button><button id="redo" disabled title="Ctrl/Cmd+Y">↷ Redo</button>
+ <span style="color:var(--m)">Presets</span><select id="presets" aria-label="EQ presets"></select>
+ <button id="freeze">❄ Freeze spectrum</button>
+</div>
+<div class="bar">
+ <button id="play">▶ Play</button><button id="pause">❚❚ Pause</button><button id="stop">■ Stop</button>
+ <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="time">0:00 / 0:00</span>
+ <button id="loop">Loop</button><button id="ab">A/B: EQ on</button><button id="reset">Reset EQ</button>
+</div>
+<div id="msg"></div>
+<div class="gw"><canvas id="cv"></canvas><div id="tip"></div>
+ <div class="qrow">Selected band Q <input id="qs" type="range" min="0.1" max="18" step="0.1" value="1"><span id="qv"></span>
+ <span>· drag nodes · wheel = Q</span><span id="swr" style="margin-left:auto;color:var(--a);font-weight:700;font-size:15px"></span></div></div>
+<div class="bot">
+ <div class="card" id="trainer"><h4>Resonance Trainer</h4>
+  <div class="row" id="inst"></div><div class="row" id="zones"></div>
+  <div id="kt"></div><div class="knobs"><div id="knobw">
+ <div id="knob" role="slider" tabindex="0" aria-label="Trainer gain: right boosts, left cuts" aria-valuemin="-18" aria-valuemax="18" aria-valuenow="0">
+ <svg viewBox="-10 -10 140 140"><defs><radialGradient id="kg" cx="35%" cy="30%"><stop offset="0" stop-color="#3b4260"/><stop offset="1" stop-color="#12151f"/></radialGradient></defs>
+ <path d="M24.64 95.36A50 50 0 1 1 95.36 95.36" fill="none" stroke="#252a3c" stroke-width="6" stroke-linecap="round"/>
+ <path id="karc" d="" fill="none" stroke-width="6" stroke-linecap="round"/>
+ <circle cx="60" cy="60" r="36" fill="url(#kg)" stroke="#4a5378" stroke-width="2"/>
+ <g id="kind"><line x1="60" y1="28" x2="60" y2="44" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></svg></div>
+ <div class="kl"><span>◀ CUT</span><span>BOOST ▶</span></div><div id="kv">0.0 dB (flat)</div><div class="bt"><button id="kreset">0 dB</button></div></div>
+ <div id="qw"><div id="qknob" role="slider" tabindex="0" aria-label="Q (bandwidth): right is narrower, left is wider" aria-valuemin="0.5" aria-valuemax="16" aria-valuenow="2"><svg id="qsvg" viewBox="0 0 140 140"></svg></div>
+ <div class="kl"><span>◀ WIDE</span><span>NARROW ▶</span></div><div id="qvv">Q 2.00</div><div class="bt"><button id="qreset">Reset Q</button></div></div>
+ <div id="hpw"></div><div id="lpw"></div>
+ <div class="row" id="swrow" style="margin:6px 0 0;justify-content:center;grid-column:1/-1"><button id="mS">Sweep</button><button id="mO">Flat</button><button id="solo">Solo band</button></div></div>
+  <div id="coach">Pick a zone, then turn the knob right to hear it (boost) or left to fix it (cut). Double-click the knob to zero it.</div></div>
+ <div class="card"><h4>Output</h4>
+  <div>Volume Boost: <b id="bv">0 dB</b></div>
+  <div class="row big"><button data-b="3">+3 dB</button><button data-b="6">+6 dB</button><button data-b="12">+12 dB</button></div>
+  <input id="boost" type="range" min="-12" max="24" step="0.5" value="0" aria-label="Volume boost">
+  <div style="margin-top:8px">Master: <b id="mv">60%</b></div>
+  <input id="master" type="range" min="0" max="100" value="60" aria-label="Master volume">
+  <h4 style="margin-top:10px">Level</h4><canvas id="meter" width="260" height="16"></canvas><div id="warn"></div></div>
+</div>
+</div>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mc">
+ <button class="mx" id="mclose" type="button" aria-label="Close">✕</button>
+ <h2 id="mt">Important note: the same problem lives in different places</h2>
+ <p class="sub">Why the Resonance Trainer changes its ranges when you pick an instrument.</p>
+ <p>In real mixing, the same problem sits in different places depending on the source. A student could easily get the idea that one frequency range fits every source, but it doesn't. A zone is a <b>neighborhood</b>, and where the trouble actually lives depends on what you are listening to.</p>
+ <div class="ex">
+  <div><b>Boxiness</b>Nearer <em>300–500 Hz</em> on a kick, nearer <em>400–600 Hz</em> on a vocal.</div>
+  <div><b>Sibilance</b>Around <em>5–8 kHz</em> on a vocal, but higher (roughly 8 kHz and up) on cymbals and hats.</div>
+  <div><b>Mud</b>Around <em>200–400 Hz</em> on a bass or vocal, a little higher on piano.</div>
+ </div>
+ <h3>How this tool handles it</h3>
+ <ul><li><b>No instrument chosen:</b> every zone uses a general range, a good starting point for any source.</li>
+ <li><b>Instrument chosen:</b> the glowing zones are the ones that usually matter for it. Click one and the range, center frequency and Q switch to that instrument's typical values, with a short note about it.</li>
+ <li><b>Zone not glowing:</b> it isn't a usual trouble spot for that instrument, so the general range is shown.</li></ul>
+ <h3>Treat the numbers as a starting point</h3>
+ <p>Every voice, instrument, microphone and room is different. Use the ranges to know where to look, then use <b>Sweep</b> to find the exact spot, and fix it with a small cut or boost. Your ears make the final decision.</p>
+ <h3>EQ basics: what the controls do</h3>
+ <ul><li><b>Q (bandwidth):</b> how wide or narrow a boost or cut is. A <b>low Q</b> (about 0.5 to 1) is wide and gentle, it changes the overall tone. A <b>high Q</b> (about 4 and up) is narrow and surgical, it hits one problem pitch, like a ring or a harsh note, and leaves the rest alone.</li>
+ <li><b>Cut:</b> turning a band down (negative dB). It removes energy where there is too much of something: mud, boxiness, harshness or sibilance. Cuts usually sound more natural than boosts, and they clear space for other instruments.</li>
+ <li><b>Boost:</b> turning a band up (positive dB). It adds energy where something is missing: weight, presence or air. Keep boosts small and wide, since big narrow boosts sound harsh and also add volume.</li>
+ <li><b>High-pass filter (HP):</b> lets the highs through and removes everything below its cutoff. Use it to remove rumble, stand thumps and useless low end, which frees headroom. Not for kick and bass, which need the lows.</li>
+ <li><b>Low-pass filter (LP):</b> lets the lows through and removes everything above its cutoff. Use it to tame hiss and harsh top end, or to push a sound back and make it dull or distant.</li></ul>
+ <h3>Typical ranges by source (Hz)</h3>
+ <div class="tw"><table id="mtab"></table></div>
+ <p class="fine">Blue values are tuned for that instrument. Grey values are the general range, shown when an instrument has no specific data for the zone. These are common mixing starting points, not strict rules.</p>
+</div></div>
+<script>
+(()=>{"use strict";
+const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+/* ---------- Zones (coaching content) ---------- */
+const Z=[
+["Sub / Rumble",20,60,1.2,"Felt more than heard: floor rumble, stand thumps, a wobbly bottom.","Kick, bass, 808s, room noise","Cut with the high-pass on everything except kick and bass. Boost only for weight.","Most tracks have nothing useful below 30 Hz. Filtering it frees headroom."],
+["Boominess",60,120,1.4,"A loose one-note thump that swallows the beat.","Kick, bass, toms, male vocals","Cut when kick and bass fight. Boost for punch.","Cut one of kick or bass here and boost the other so they interlock."],
+["Warmth / Body",120,250,1,"Fullness. Too much is bloated, too little is thin.","Vocals, guitar, snare, piano","Boost gently for body. Cut if it feels bloated.","A +2 dB boost beats a big one. Warmth is subtle."],
+["Muddiness",200,500,1.5,"Cloudy and congested, like a blanket over the speakers.","Guitars, keys, vocals, almost everything","Cut. Nearly always.","Try -2 to -3 dB near 300 Hz on non-bass tracks to clean up a mix."],
+["Boxiness",400,800,2,"Hollow, cardboard-box, \"in a small room\".","Kick, snare, acoustic guitar, vocals","Cut. Rarely boost.","Sweep a narrow boost, find the ugliest spot, then cut exactly there."],
+["Nasal / Honk",800,1500,2.5,"Honky, telephone-like, pinched nose.","Vocals, horns, guitars, snare","Cut with a narrow band.","Cut small. Over-cutting makes the source dull and distant."],
+["Presence / Clarity",2000,5000,1.2,"Definition and closeness. The source steps forward.","Vocals, snare, guitar attack","Boost to bring forward. Cut to push back.","Cut 2 dB here on backing parts to make room for the lead vocal."],
+["Harshness",2500,4000,3,"Fatiguing and ear-piercing.","Vocals, cymbals, distorted guitars, strings","Cut.","If it tires you after ten minutes, it is probably here. Use a narrow cut."],
+["Sibilance",5000,9000,4,"Spitty \"sss\" and \"tss\" sounds.","Vocals, hi-hats, cymbals","Cut narrowly. A de-esser is better for vocals.","Find the exact pitch of the \"s\" with Sweep, then cut only that."],
+["Brilliance / Sparkle",8000,12000,1,"Shimmer, sizzle and sparkle.","Cymbals, hats, acoustic guitar, vocals","Boost gently. Cut if brittle.","+1.5 dB adds excitement. More than that gets brittle fast."],
+["Air",10000,16000,.8,"An open, expensive, breathy top end.","Vocals, acoustic instruments, full mixes","Boost with a shelf. Cut if hissy.","Air boosts raise hiss too. Check the noise floor."]];
+/* Per-instrument zone data: zone index -> [low Hz, high Hz, Q, note]. Typical starting points, not rules. */
+const INSTD={
+Vocal:{1:[80,150,1.4,"Proximity-effect boom and room rumble. A high-pass around 80–100 Hz usually takes care of it."],
+ 2:[120,250,1,"The chest and body of the voice. Male voices sit lower in this range, female voices higher."],
+ 3:[200,400,1.5,"Where a vocal clouds up against guitars and keys. Small cuts here clean it up."],
+ 4:[400,600,2,"The hollow, cupped-hands sound. It sits higher on a vocal than on a kick."],
+ 5:[900,1500,2.5,"Pinched or nasal tone. A narrow cut near 1 kHz is the usual cure."],
+ 6:[3000,5000,1.2,"Intelligibility and closeness of the words. A little here brings the vocal forward."],
+ 7:[2500,4000,3,"A harsh, shouty edge on loud notes. Cut narrowly if it tires the ear."],
+ 8:[5000,8000,4,"The \"sss\" and \"tss\" sounds. Find the exact pitch of the S, then cut only there."],
+ 10:[10000,15000,.8,"Breath and airiness. Add gently with a shelf and watch for hiss."]},
+Guitar:{3:[200,400,1.5,"Guitars pile up here with keys and vocals. Cut to keep the mix open."],
+ 4:[250,500,2,"Boxy, boom-y body, especially on acoustic guitars. Narrow cuts work well."],
+ 6:[2000,4000,1.2,"Pick attack and bite. Boost to cut through the mix, cut to sit it back."],
+ 7:[2500,4500,3,"A harsh, fizzy edge, mostly on distorted guitars and hard-strummed acoustics."]},
+Kick:{0:[30,60,1.2,"The deep weight you feel more than hear. Boost for power, but filter below about 30 Hz."],
+ 1:[60,100,1.4,"The thump of the drum. This is the space the bass fights for."],
+ 4:[300,500,2,"Cardboard-box tone. A narrow cut here is one of the most common kick moves."],
+ 6:[2500,5000,1.5,"Beater click and attack. Boost to hear the kick on small speakers."]},
+Snare:{2:[150,250,1.2,"The fatness and body of the drum."],
+ 4:[400,700,2.5,"Boxy tone and ring. Ring is very narrow, so use a high Q."],
+ 6:[3000,5000,1.2,"Crack and snap. Boost to make the snare cut through."],
+ 9:[8000,12000,1,"Snare-wire sizzle and top-end shine."]},
+Bass:{0:[35,60,1.2,"The fundamental of the lowest notes. It gives power but eats headroom."],
+ 1:[60,120,1.4,"The thump region shared with the kick. Make room for one or the other."],
+ 2:[100,250,1,"The body and fullness of the notes."],
+ 3:[200,400,1.5,"Muddy overlap with guitars and keys. Gentle cuts help the clarity."]},
+Piano:{2:[100,250,1,"The body and warmth of the left hand."],
+ 3:[250,500,1.5,"Cloudy overlap with other midrange instruments."],
+ 4:[400,700,2,"A hollow, boxy tone. Narrow cuts clean it up."],
+ 9:[8000,12000,1,"Sparkle of the high notes and hammer shimmer. Boost gently."]},
+"Hi-Hat":{3:[250,500,1.5,"Kit bleed and boxy clank live here. Hats have no useful tone this low, so a high-pass around 300 to 500 Hz is the usual fix."],
+ 6:[3000,5000,1.2,"Stick attack and definition. Boost a little so the pattern is heard through the mix."],
+ 7:[3000,5000,3,"A harsh, metallic edge that gets tiring on closed hats. Cut narrowly if it hurts."],
+ 8:[7000,10000,4,"The spitty tss of the hats. Hats sit higher than vocal sibilance, so look from about 7 kHz upward."],
+ 9:[10000,14000,1,"Shimmer and sizzle of the cymbal. Boost gently, too much turns brittle."],
+ 10:[12000,16000,.8,"Openness of the open hat. Add with a shelf and watch the hiss."]},
+Strings:{2:[150,300,1,"Warmth and body of cellos, violas and string sections."],
+ 3:[200,400,1.5,"Where big string sections cloud up with keys and guitars. Gentle cuts keep them clear."],
+ 4:[300,600,2,"A boxy, hollow tone, often from close miking. Narrow cuts clean it up."],
+ 5:[800,1500,2.5,"A nasal, pinched tone on some violins and violas. Cut narrowly."],
+ 6:[2000,4000,1.2,"Bow attack and definition. Boost to bring the strings forward."],
+ 7:[2500,4500,3,"Scratchy, fatiguing bow noise on violins and high strings. Cut narrowly."],
+ 9:[8000,12000,1,"Shimmer and rosin sparkle of the high strings. Boost gently."],
+ 10:[10000,16000,.8,"Open, expensive air on a string section. Add with a shelf."]},
+Horn:{2:[120,250,1,"Body and warmth of saxes and French horns."],
+ 3:[200,500,1.5,"Muddiness where horns overlap with guitars and keys. Gentle cuts help."],
+ 4:[400,800,2,"Honky, boxy tone on saxophones and horn sections."],
+ 5:[800,1500,2.5,"Nasal blare. A narrow cut here is the usual cure."],
+ 6:[2000,5000,1.2,"Bite and clarity of the notes. Boost to cut through the mix."],
+ 7:[2500,4000,3,"A harsh, shouty edge on loud notes. Cut narrowly."],
+ 8:[5000,8000,4,"Breath and key noise on saxes and flutes. Cut or de-ess if too spitty."]},
+Brass:{2:[150,300,1,"Body and fullness of trombones and the lower brass."],
+ 3:[250,500,1.5,"Muddy overlap in a big brass section. Gentle cuts help."],
+ 5:[800,1500,2.5,"Honk and blat, especially on trumpets close to the mic. Narrow cut."],
+ 6:[2000,4000,1.2,"Bite and punch that make brass cut through. Boost a little for attack."],
+ 7:[3000,5000,3,"Piercing, blaring edge on trumpets. Cut narrowly when it hurts."],
+ 9:[8000,12000,1,"Brassy sparkle and edge. Boost gently, too much sounds brittle."]}};
+const INST=Object.fromEntries(Object.entries(INSTD).map(([k,v])=>[k,Object.keys(v).map(Number)]));
+let activeInst=null;
+/* zv(i): the zone as [name, low, high, Q, ...] tuned for the active instrument when it has its own data */
+const zv=i=>{const z=Z[i].slice(),o=activeInst&&INSTD[activeInst][i];if(o){z[1]=o[0];z[2]=o[1];z[3]=o[2];z[8]=o[3]}return z};
+/* ---------- Audio engine ---------- */
+const ctx=new(window.AudioContext||window.webkitAudioContext)();
+const mk=(n,t,f,q,c,fix)=>({n,t,f,g:0,q,c,fix,d:{f,g:0,q}});
+const B=[mk("HP","highpass",20,.707,"#9aa4c0",1),mk("LS","lowshelf",100,.707,"#4dff9a"),
+ mk("1","peaking",180,1,"#35e0ff"),mk("2","peaking",400,1,"#35e0ff"),mk("3","peaking",900,1,"#35e0ff"),
+ mk("4","peaking",2000,1,"#35e0ff"),mk("5","peaking",4500,1,"#35e0ff"),mk("6","peaking",7500,1,"#35e0ff"),
+ mk("T","peaking",1000,2,"#ffd24d"),mk("HS","highshelf",10000,.707,"#ff9a4d"),mk("LP","lowpass",20000,.707,"#9aa4c0",1)];
+const T=B[8];
+B.forEach((b,i)=>{b.node=ctx.createBiquadFilter();b.node.type=b.t;apply(b,true);if(i)B[i-1].node.connect(b.node)});
+function apply(b,now){const n=b.node,t=now?0:ctx.currentTime;
+ if(b.fix)n.type=(b.t==="highpass"?b.f<=20.5:b.f>=19500)?"allpass":b.t; /* inactive filters stay perfectly flat */
+ n.frequency.setTargetAtTime(b.f,t,.01);n.gain.setTargetAtTime(b.g,t,.01);n.Q.setTargetAtTime(b.fix?-3.0103:b.q,t,.01)} /* HP/LP Q is in dB: -3.01 dB = Butterworth, no resonance bump */
+const eqIn=ctx.createGain(),match=ctx.createGain(),inG=ctx.createGain(),lim=ctx.createDynamicsCompressor(),
+ mst=ctx.createGain(),an=ctx.createAnalyser(),sHP=ctx.createBiquadFilter(),sLP=ctx.createBiquadFilter();
+sHP.type="highpass";sLP.type="lowpass";sHP.connect(sLP);sLP.connect(match);
+B[B.length-1].node.connect(match);match.connect(inG);inG.connect(lim);lim.connect(mst);mst.connect(an);an.connect(ctx.destination);
+lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.003;lim.release.value=.12;
+an.fftSize=4096;an.smoothingTimeConstant=.8;mst.gain.value=.6;
+let byp=false,solo=false,mode="off",zi=-1,sel=B[2];
+function route(){eqIn.disconnect();
+ if(solo&&zi>=0){sHP.frequency.value=zv(zi)[1];sLP.frequency.value=zv(zi)[2];eqIn.connect(sHP)}
+ else if(byp)eqIn.connect(match);else eqIn.connect(B[0].node)}
+route();
+/* ---------- Transport ---------- */
+let buf=null,src=null,off=0,t0=0,playing=false,loop=false,dragSeek=false;
+const dur=()=>buf?buf.duration:0;
+const pos=()=>{if(!buf)return 0;let p=playing?off+ctx.currentTime-t0:off;return loop?p%dur():Math.min(p,dur())};
+function kill(){if(src){src.onended=null;try{src.stop()}catch(e){}src.disconnect();src=null}}
+function play(){if(!buf)return msg("Upload an audio file first.");ctx.resume();if(playing)return;
+ if(off>=dur())off=0;const s=src=ctx.createBufferSource();s.buffer=buf;s.loop=loop;s.connect(eqIn);
+ s.onended=()=>{if(src===s&&!loop){playing=false;off=0;src=null}};s.start(0,off);t0=ctx.currentTime;playing=true}
+function pause(){if(!playing)return;off=pos();kill();playing=false}
+function stop(){kill();playing=false;off=0}
+function seekTo(v){off=v;if(playing){kill();playing=false;play()}}
+const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+function msg(t){$("#msg").textContent=t}
+async function load(f){if(!f)return;msg("Decoding…");stop();
+ try{buf=await ctx.decodeAudioData(await f.arrayBuffer());$("#fname").textContent=f.name;msg("");ctx.resume()}
+ catch(e){buf=null;$("#fname").textContent="No file loaded";msg("Could not decode that file. Try MP3, WAV, M4A, OGG or FLAC.")}}
+$("#ubtn").onclick=e=>{e.preventDefault();$("#file").click()};
+$("#file").onchange=e=>load(e.target.files[0]);
+const dz=$("#drop");
+["dragenter","dragover"].forEach(ev=>addEventListener(ev,e=>{e.preventDefault();dz.classList.add("over")}));
+["dragleave","drop"].forEach(ev=>addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("over")}));
+addEventListener("drop",e=>load(e.dataTransfer.files[0]));
+addEventListener("pointerdown",()=>ctx.resume(),{once:true});
+$("#play").onclick=play;$("#pause").onclick=pause;$("#stop").onclick=stop;
+$("#loop").onclick=e=>{loop=!loop;e.target.classList.toggle("on",loop);if(src)src.loop=loop;if(loop&&playing){off=pos();t0=ctx.currentTime}};
+$("#seek").oninput=e=>{dragSeek=true;$("#time").textContent=fmt(e.target.value/1000*dur())+" / "+fmt(dur())};
+$("#seek").onchange=e=>{dragSeek=false;if(buf)seekTo(e.target.value/1000*dur())};
+$("#ab").onclick=e=>{byp=!byp;e.target.classList.toggle("on",byp);e.target.textContent=byp?"A/B: EQ off":"A/B: EQ on";route()};
+/* ---------- Trainer ---------- */
+const zc=i=>`hsl(${i*32} 90% 60%)`;
+$("#zones").innerHTML=Z.map((z,i)=>`<button class="z" data-i="${i}" style="--c:${zc(i)}">${z[0]}</button>`).join("");
+$("#inst").innerHTML="<span style='color:var(--m);align-self:center'>Instrument hints:</span>"+Object.keys(INST).map(k=>`<button data-k="${k}">${k}</button>`).join("")+`<button class="notebtn" id="notebtn" type="button" aria-haspopup="dialog">💡 Important note</button>`;
+$("#zones").onclick=e=>{const i=e.target.dataset.i;if(i!=null)(+i===zi?unpick():pick(+i))};
+function unpick(){zi=-1;mode="off";solo=false;const d=T.d;T.f=d.f;T.q=d.q;T.g=0;apply(T);
+ document.querySelectorAll(".z").forEach(b=>b.classList.remove("on"));
+ $("#mS").classList.remove("on");$("#solo").classList.remove("on");
+ $("#coach").textContent="Zone cleared. Pick a zone to start again.";kT=0;route();syncQ()}
+$("#inst").onclick=e=>{const k=e.target.dataset.k;if(!k)return;const on=!e.target.classList.contains("on");
+ document.querySelectorAll("#inst button").forEach(b=>b.classList.remove("on"));e.target.classList.toggle("on",on);
+ document.querySelectorAll(".z").forEach((b,i)=>b.classList.toggle("hint",on&&INST[k].includes(i)));
+ activeInst=on?k:null;if(zi>=0)pick(zi)};
+function pick(i){zi=i;const z=zv(i);T.f=Math.sqrt(z[1]*z[2]);T.q=z[3];
+ document.querySelectorAll(".z").forEach((b,j)=>b.classList.toggle("on",j===i));
+ const k=n=>n>=1000?+(n/1000).toFixed(1)+"k":n,tuned=activeInst&&INSTD[activeInst][i],
+  ins=tuned?`<div class="insnote"><b>On ${activeInst}:</b> ${z[8]}</div>`:activeInst?`<div class="insnote soft">Not a typical trouble spot for ${activeInst}, so this shows the general range.</div>`:"";
+ $("#coach").innerHTML=`<h3 style="--c:${zc(i)}">${z[0]} (${k(z[1])}–${k(z[2])} Hz)${tuned?`<span class="tagi">${activeInst} range</span>`:""}</h3>${ins}
+ <b>Sounds like:</b> ${Z[i][4]}<br><b>Affects:</b> ${Z[i][5]}<br><b>Cut or boost:</b> ${Z[i][6]}<br><b>Pro tip:</b> ${Z[i][7]}<br><b>Try it:</b> turn the knob right to boost, left to cut.`;
+ if(mode==="sweep")T.q=7;apply(T);sel=T;syncQ();route()}
+let sw0=0,kv=0,kT=0; /* kT = trainer band's own gain */
+function setMode(m){if(m==="sweep"&&zi<0){msg("Pick a zone first.");return}
+ msg("");mode=m;sw0=performance.now();
+ if(m==="sweep"){T.g=10;T.q=7}else{T.g=kT;if(zi>=0)T.q=zv(zi)[3]}
+ apply(T);syncQ();$("#mS").classList.toggle("on",m==="sweep");route()}
+/* Rotary knob: right = boost, left = cut, centre = flat */
+const kn=$("#knob"),KM=18;let kd=null;
+function setKnob(v,ui){if(ui&&sel.fix){msg("High-pass and low-pass have no gain. Select a peak or shelf band.");return}
+ kv=clamp(Math.round(v*2)/2,-KM,KM);const th=kv/KM*135,pp=a=>[60+50*Math.sin(a*Math.PI/180),60-50*Math.cos(a*Math.PI/180)];
+ const[x,y]=pp(th),[x0,y0]=pp(0);
+ $("#kind").setAttribute("transform",`rotate(${th} 60 60)`);
+ $("#karc").setAttribute("d",kv?`M${x0} ${y0}A50 50 0 0 ${kv>0?1:0} ${x} ${y}`:"");
+ $("#karc").setAttribute("stroke",kv>0?"#35e0ff":"#ff9a4d");
+ $("#kv").textContent=(kv>0?"+":"")+kv.toFixed(1)+" dB"+(kv>0?" (boost)":kv<0?" (cut)":" (flat)");
+ kn.setAttribute("aria-valuenow",kv);
+ if(ui){msg("");if(sel===T){kT=kv;if(mode==="sweep")setMode("off");else{T.g=kv;apply(T)}}else{sel.g=kv;apply(sel)}syncQ()}}
+kn.onpointerdown=e=>{kd={x:e.clientX,y:e.clientY,v:kv};kn.setPointerCapture(e.pointerId)};
+kn.onpointermove=e=>{if(kd)setKnob(kd.v+((e.clientX-kd.x)-(e.clientY-kd.y))*.18,1)};
+kn.onpointerup=()=>{kd=null};
+kn.onwheel=e=>{e.preventDefault();setKnob(kv-Math.sign(e.deltaY)*.5,1)};
+kn.ondblclick=()=>setKnob(0,1);
+/* Q knob: log scale 0.5 to 16 with numbers printed around the dial (low Q = wide, high Q = narrow) */
+const qk=$("#qknob"),QN=[.5,1,2,4,8,16];let qd=null;
+const pol=(a,r)=>[70+r*Math.sin(a*Math.PI/180),70-r*Math.cos(a*Math.PI/180)],qAng=q=>-135+Math.log2(clamp(q,.5,16)/.5)/5*270;
+(()=>{let h='<defs><radialGradient id="qg" cx="35%" cy="30%"><stop offset="0" stop-color="#4a4630"/><stop offset="1" stop-color="#12151f"/></radialGradient></defs>';
+ for(let i=0;i<=20;i++){const m=i%4===0,a=-135+i*13.5,[x1,y1]=pol(a,m?46:48),[x2,y2]=pol(a,52);
+  h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${m?"#e8ebf4":"#5a6384"}" stroke-width="${m?2:1}"/>`}
+ QN.forEach((q,k)=>{const[x,y]=pol(-135+k*54,62);h+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="600" fill="#cfd5e6" font-family="Inter,sans-serif">${q}</text>`});
+ h+='<circle cx="70" cy="70" r="36" fill="url(#qg)" stroke="#6a6240" stroke-width="2"/><g id="qind"><line x1="70" y1="40" x2="70" y2="54" stroke="#ffd24d" stroke-width="4" stroke-linecap="round"/></g>';
+ $("#qsvg").innerHTML=h})();
+function setQKnob(q){$("#qind").setAttribute("transform",`rotate(${qAng(q)} 70 70)`);$("#qvv").textContent="Q "+q.toFixed(2);qk.setAttribute("aria-valuenow",q.toFixed(2))}
+const qDef=()=>sel===T&&zi>=0?zv(zi)[3]:sel.d.q;
+function setQ(q,ui){if(ui&&sel.fix){msg("High-pass and low-pass have a fixed flat response, so there is no Q to set.");return}q=clamp(q,.5,16);if(ui){msg("");sel.q=q;apply(sel)}setQKnob(q);if(ui)syncQ()}
+qk.onpointerdown=e=>{qd={x:e.clientX,y:e.clientY,v:Math.log2(clamp(sel.q,.5,16))};qk.setPointerCapture(e.pointerId)};
+qk.onpointermove=e=>{if(qd)setQ(Math.pow(2,qd.v+((e.clientX-qd.x)-(e.clientY-qd.y))*.023),1)};
+qk.onpointerup=()=>{qd=null};
+qk.onwheel=e=>{e.preventDefault();setQ(sel.q*Math.pow(2,-Math.sign(e.deltaY)*.125),1)};
+qk.ondblclick=()=>setQ(qDef(),1);$("#qreset").onclick=()=>setQ(qDef(),1);$("#kreset").onclick=()=>setKnob(0,1);
+qk.onkeydown=e=>{const d={ArrowRight:.125,ArrowUp:.125,ArrowLeft:-.125,ArrowDown:-.125}[e.key];if(d){e.preventDefault();setQ(sel.q*Math.pow(2,d),1)}};
+kn.onkeydown=e=>{const d={ArrowRight:.5,ArrowUp:.5,ArrowLeft:-.5,ArrowDown:-.5}[e.key];if(d){e.preventDefault();setKnob(kv+d,1)}};
+/* High-pass / Low-pass knobs: log frequency, right = higher frequency */
+const HL=[{id:"hp",b:B[0],nm:"HIGH-PASS",sh:"HP",lo:20,hi:2000,tk:[20,60,200,600,2000],pre:30,pl:"HP 30 Hz",off:20,l:"◀ OFF",r:"MORE CUT ▶"},
+ {id:"lp",b:B[10],nm:"LOW-PASS",sh:"LP",lo:1000,hi:20000,tk:[1000,2000,5000,10000,20000],pre:16000,pl:"LP 16 kHz",off:20000,l:"◀ MORE CUT",r:"OFF ▶"}];
+const fAng=(h,f)=>-135+Math.log(clamp(f,h.lo,h.hi)/h.lo)/Math.log(h.hi/h.lo)*270;
+const fHz=f=>f>=1000?+(f/1000).toFixed(1)+" kHz":Math.round(f)+" Hz";
+HL.forEach(h=>{let s=`<defs><radialGradient id="${h.id}g" cx="35%" cy="30%"><stop offset="0" stop-color="#3b4260"/><stop offset="1" stop-color="#12151f"/></radialGradient></defs>`;
+ const[ax,ay]=pol(-135,50),[bx,by]=pol(135,50);
+ s+=`<path d="M${ax} ${ay}A50 50 0 1 1 ${bx} ${by}" fill="none" stroke="#252a3c" stroke-width="5" stroke-linecap="round"/><path id="${h.id}arc" d="" fill="none" stroke="#9aa4c0" stroke-width="5" stroke-linecap="round"/>`;
+ h.tk.forEach(f=>{const a=fAng(h,f),[x1,y1]=pol(a,46),[x2,y2]=pol(a,52),[x,y]=pol(a,63);
+  s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e8ebf4" stroke-width="2"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="600" fill="#cfd5e6" font-family="Inter,sans-serif">${f>=1000?f/1000+"k":f}</text>`});
+ s+=`<circle cx="70" cy="70" r="36" fill="url(#${h.id}g)" stroke="#6a7298" stroke-width="2"/><g id="${h.id}ind"><line x1="70" y1="40" x2="70" y2="54" stroke="#c7d0ee" stroke-width="4" stroke-linecap="round"/></g>`;
+ $("#"+h.id+"w").innerHTML=`<div class="fk" id="${h.id}k" role="slider" tabindex="0" aria-label="${h.nm} cutoff frequency" aria-valuemin="${h.lo}" aria-valuemax="${h.hi}"><svg viewBox="0 0 140 140">${s}</svg></div>
+ <div class="kl"><span>${h.l}</span><span>${h.r}</span></div><div class="fv" id="${h.id}v"></div>
+ <div class="bt"><button id="${h.id}p">${h.pl}</button></div>`});
+function syncF(){HL.forEach(h=>{const f=h.b.f,off=h.id==="hp"?f<=20.5:f>=19500,a=fAng(h,f),end=h.id==="hp"?-135:135;
+ $("#"+h.id+"ind").setAttribute("transform",`rotate(${a} 70 70)`);
+ const[x0,y0]=pol(end,50),[x1,y1]=pol(a,50);
+ $("#"+h.id+"arc").setAttribute("d",off?"":`M${x0} ${y0}A50 50 0 ${Math.abs(a-end)>180?1:0} ${h.id==="hp"?1:0} ${x1} ${y1}`);
+ $("#"+h.id+"v").textContent=off?h.nm+" off":h.sh+" "+fHz(f);
+ $("#"+h.id+"k").setAttribute("aria-valuenow",Math.round(f));
+ $("#"+h.id+"p").classList.toggle("on",!off&&Math.abs(Math.log(f/h.pre))<.02)})}
+function setF(h,f){f=clamp(f,h.lo,h.hi);if(h.id==="hp"?f<=h.lo*1.03:f>=h.hi*.97)f=h.off;h.b.f=Math.round(f);sel=h.b;apply(h.b);syncF();syncQ()}
+HL.forEach(h=>{const k=$("#"+h.id+"k");let d=null;
+ k.onpointerdown=e=>{d={x:e.clientX,y:e.clientY,v:Math.log2(h.b.f)};k.setPointerCapture(e.pointerId)};
+ k.onpointermove=e=>{if(d)setF(h,Math.pow(2,d.v+((e.clientX-d.x)-(e.clientY-d.y))*.025))};
+ k.onpointerup=()=>{d=null};
+ k.onwheel=e=>{e.preventDefault();setF(h,h.b.f*Math.pow(2,-Math.sign(e.deltaY)*.15))};
+ k.ondblclick=()=>setF(h,h.off);
+ k.onkeydown=e=>{const v={ArrowRight:.1,ArrowUp:.1,ArrowLeft:-.1,ArrowDown:-.1}[e.key];if(v){e.preventDefault();setF(h,h.b.f*Math.pow(2,v))}};
+ $("#"+h.id+"p").onclick=()=>setF(h,Math.abs(Math.log(h.b.f/h.pre))<.02?h.off:h.pre)});
+$("#mS").onclick=()=>setMode(mode==="sweep"?"off":"sweep");$("#mO").onclick=()=>{kT=0;setMode("off");syncQ()};
+$("#solo").onclick=e=>{if(zi<0)return msg("Pick a zone first.");solo=!solo;e.target.classList.toggle("on",solo);route()};
+$("#reset").onclick=()=>{B.forEach(b=>{Object.assign(b,b.d);apply(b)});mode="off";zi=-1;solo=false;byp=false;activeInst=null;document.querySelectorAll(".hint").forEach(b=>b.classList.remove("hint"));
+ document.querySelectorAll(".on:not(#loop):not(#freeze)").forEach(b=>b.classList.remove("on"));$("#ab").textContent="A/B: EQ on";
+ $("#coach").textContent="EQ reset. Pick a problem zone to start.";kT=0;route();syncQ();syncF()};
+/* ---------- State, undo/redo, presets, freeze ---------- */
+const getState=()=>B.map(b=>({f:Math.round(b.f*100)/100,g:Math.round((b===T?kT:b.g)*100)/100,q:Math.round(b.q*1000)/1000}));
+function setState(st){if(mode==="sweep"){mode="off";$("#mS").classList.remove("on")}
+ B.forEach((b,i)=>{const t=st[i];b.f=t.f;b.g=t.g;b.q=t.q;apply(b)});kT=T.g;syncQ();syncF()}
+const hist=[JSON.stringify(getState())];let hi=0,ct=0;
+function histUI(){$("#undo").disabled=hi<=0;$("#redo").disabled=hi>=hist.length-1}
+function commit(){if(mode==="sweep")return;const js=JSON.stringify(getState());if(js===hist[hi])return;
+ hist.length=hi+1;hist.push(js);if(hist.length>100)hist.shift();hi=hist.length-1;histUI()}
+const sched=()=>{clearTimeout(ct);ct=setTimeout(commit,250)};
+["pointerup","click","keyup","change"].forEach(ev=>addEventListener(ev,sched));addEventListener("wheel",sched,{passive:true});
+function undo(){commit();if(hi>0){hi--;setState(JSON.parse(hist[hi]));histUI()}}
+function redo(){commit();if(hi<hist.length-1){hi++;setState(JSON.parse(hist[hi]));histUI()}}
+$("#undo").onclick=undo;$("#redo").onclick=redo;
+addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey))return;const k=e.key.toLowerCase();
+ if(k==="z"){e.preventDefault();e.shiftKey?redo():undo()}else if(k==="y"){e.preventDefault();redo()}});
+/* Presets: index -> [freq, gain, Q] on the band list (0 HP, 1 LS, 2-7 bands 1-6, 9 HS, 10 LP) */
+const PRE=[
+["Vocal clean-up","Cuts rumble below 80 Hz, trims mud near 300 Hz, adds presence near 3 kHz, tames sibilance near 7 kHz and adds a touch of air.",{0:[80],3:[300,-3,1.5],5:[3000,2,1],7:[7000,-2,3],9:[10000,1.5]}],
+["Kick & bass focus","Filters the sub rumble, adds weight at 60 Hz, removes boxy mud at 300 Hz and adds beater click at 4 kHz.",{0:[30],1:[60,3],2:[300,-3,1.5],6:[4000,2,1]}],
+["Acoustic guitar sparkle","Removes low rumble, hollows out the box at 400 Hz and adds shimmer on top.",{0:[80],3:[400,-2,1.5],6:[5000,1.5,1],9:[10000,2]}],
+["Mix mud fix","A gentle clean-up for a cloudy mix: high-pass at 30 Hz plus two small cuts at 180 and 300 Hz.",{0:[30],2:[180,-2,1.2],3:[300,-3,1.5]}],
+["Air & sparkle","Adds a shelf of air above 12 kHz and a little 8 kHz brilliance. Watch the hiss.",{0:[30],7:[8000,1.5,1],9:[12000,3]}],
+["Telephone effect","A steep-sounding band limit: high-pass at 400 Hz, low-pass at 3 kHz, plus a honk at 1.2 kHz. Great for hearing what filters remove.",{0:[400],4:[1200,4,2],10:[3000]}],
+["Lo-fi / dull","Low-pass at 5 kHz and high-pass at 150 Hz makes everything sound old and distant.",{0:[150],10:[5000]}]];
+$("#presets").innerHTML='<option value="">Choose…</option>'+PRE.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("");
+$("#presets").onchange=e=>{const p=PRE[e.target.value];e.target.value="";if(!p)return;
+ if(mode==="sweep"){mode="off";$("#mS").classList.remove("on")}
+ B.forEach((b,i)=>{if(b===T)return;Object.assign(b,b.d);const t=p[2][i];if(t){b.f=t[0];if(t[1]!=null)b.g=t[1];if(t[2]!=null)b.q=t[2]}apply(b)});
+ $("#coach").innerHTML=`<h3 style="--c:var(--a)">Preset: ${p[0]}</h3>${p[1]}<br><b>Try it:</b> click A/B: EQ on to compare with the original, then tweak any node.`;
+ syncQ();syncF();commit();msg("")};
+/* Freeze spectrum */
+let frozen=null,mx=-1,my=-1;
+$("#freeze").onclick=e=>{if(frozen)frozen=null;else{an.getFloatFrequencyData(fd);frozen=Float32Array.from(fd)}
+ e.target.classList.toggle("on",!!frozen);e.target.textContent=frozen?"❄ Frozen (click to release)":"❄ Freeze spectrum"};
+histUI();
+/* ---------- Important note modal ---------- */
+(()=>{const m=$("#modal"),kk=n=>n>=1000?+(n/1000).toFixed(1)+"k":n,ks=Object.keys(INSTD);let back=null;
+ $("#mtab").innerHTML="<thead><tr><th>Zone</th>"+ks.map(k=>`<th>${k}</th>`).join("")+"</tr></thead><tbody>"+
+  Z.map((z,i)=>`<tr><td>${z[0]}</td>`+ks.map(k=>{const o=INSTD[k][i];return o?`<td class="i">${kk(o[0])}–${kk(o[1])}</td>`:`<td class="g">${kk(z[1])}–${kk(z[2])}</td>`}).join("")+"</tr>").join("")+"</tbody>";
+ const open=()=>{back=document.activeElement;m.classList.add("open");$("#mclose").focus()},close=()=>{m.classList.remove("open");if(back)back.focus()};
+ $("#notebtn").onclick=open;$("#mclose").onclick=close;m.onclick=e=>{if(e.target===m)close()};
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&m.classList.contains("open"))close()})})();
+/* ---------- Output ---------- */
+const lin=db=>Math.pow(10,db/20);
+function setBoost(v){$("#boost").value=v;inG.gain.setTargetAtTime(lin(+v),ctx.currentTime,.02);$("#bv").textContent=(v>0?"+":"")+v+" dB"}
+$("#boost").oninput=e=>setBoost(e.target.value);
+document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>setBoost(b.dataset.b));
+$("#master").oninput=e=>{mst.gain.setTargetAtTime(e.target.value/100,ctx.currentTime,.02);$("#mv").textContent=e.target.value+"%"};
+/* ---------- Graph ---------- */
+const cv=$("#cv"),c=cv.getContext("2d"),M={l:40,r:12,t:10,b:22};let W=0,H=0;
+const X=f=>M.l+(Math.log10(f)-1.30103)/3*(W-M.l-M.r),Y=g=>M.t+(18-g)/36*(H-M.t-M.b);
+const iX=x=>Math.pow(10,(x-M.l)/(W-M.l-M.r)*3+1.30103),iY=y=>18-(y-M.t)/(H-M.t-M.b)*36;
+const N=360,fr=new Float32Array(N),mg=new Float32Array(N),ph=new Float32Array(N),tot=new Float32Array(N);
+for(let i=0;i<N;i++)fr[i]=20*Math.pow(1000,i/(N-1));
+const fd=new Float32Array(an.frequencyBinCount),td=new Float32Array(an.fftSize);
+const hz=f=>f>=1000?(f/1000).toFixed(2)+" kHz":Math.round(f)+" Hz";
+let hov=null,drag=null;
+const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+function hit(x,y){let best=null,bd=20;for(const b of B){const d=Math.hypot(X(b.f)-x,Y(b.fix?0:b.g)-y);if(d<bd){bd=d;best=b}}return best}
+cv.onpointerdown=e=>{const[x,y]=pt(e),b=hit(x,y);if(b){drag=b;sel=b;cv.setPointerCapture(e.pointerId);syncQ()}};
+cv.onpointermove=e=>{const[x,y]=pt(e);mx=x;my=y;if(drag){if(!(drag===T&&mode==="sweep")){drag.f=clamp(iX(x),20,20000);
+ if(!drag.fix)drag.g=clamp(iY(y),-18,18);apply(drag);syncQ();if(drag===B[0]||drag===B[10])syncF()}hov=drag}else hov=hit(x,y)};
+cv.onpointerup=()=>{drag=null};cv.onpointerleave=()=>{mx=-1;if(!drag)hov=null};
+cv.onwheel=e=>{const b=hov||sel;e.preventDefault();if(b.fix)return;b.q=clamp(b.q*Math.exp(-e.deltaY*.002),.1,18);apply(b);sel=b;syncQ()};
+$("#qs").oninput=e=>{sel.q=+e.target.value;apply(sel);syncQ()};
+function syncQ(){const fx=!!sel.fix;$("#qs").disabled=fx;
+ $("#kt").innerHTML="Knobs control: <b style='color:var(--a)'>"+(sel===T?"Trainer band"+(zi>=0?" · "+Z[zi][0]:""):fx?sel.n+" filter":sel.n.length>1?sel.n+" shelf":"Band "+sel.n)+"</b>";
+ if(fx){setKnob(0);setQKnob(2);$("#kv").textContent="no gain";$("#qvv").textContent="flat · no Q";$("#qv").textContent=sel.n+": flat, no resonance";return}
+ setKnob(sel===T&&mode==="sweep"?kT:sel.g);setQKnob(sel.q);$("#qs").value=sel.q;$("#qv").textContent=sel.n+": "+sel.q.toFixed(2)}
+syncQ();syncF();
+let clipUntil=0,hold=0,lastMatch=1;
+function draw(now){requestAnimationFrame(draw);
+ const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;
+ if(r.width!==W||r.height!==H){W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)}
+ if(mode==="sweep"&&zi>=0&&drag!==T){let p=((now-sw0)/3500)%1;p=p<.5?p*2:2-p*2;T.f=zv(zi)[1]*Math.pow(zv(zi)[2]/zv(zi)[1],p);apply(T)}
+ $("#swr").textContent=mode==="sweep"&&zi>=0?"Sweep: "+hz(T.f):"";
+ c.clearRect(0,0,W,H);const iw=W-M.l-M.r,ih=H-M.t-M.b;
+ c.font="11px Inter,sans-serif";c.lineWidth=1;
+ for(const f of[20,50,100,200,500,1000,2000,5000,10000,20000]){const x=X(f);c.strokeStyle="#ffffff12";c.beginPath();c.moveTo(x,M.t);c.lineTo(x,M.t+ih);c.stroke();
+  c.fillStyle="#7d86a0";c.textAlign="center";c.fillText(f>=1000?f/1000+"k":f,x,H-6)}
+ for(let g=-18;g<=18;g+=6){const y=Y(g);c.strokeStyle=g?"#ffffff12":"#ffffff40";c.beginPath();c.moveTo(M.l,y);c.lineTo(W-M.r,y);c.stroke();
+  c.fillStyle="#7d86a0";c.textAlign="right";c.fillText((g>0?"+":"")+g,M.l-6,y+4)}
+ if(zi>=0){const z=zv(zi),x1=X(z[1]),x2=X(z[2]);c.fillStyle=zc(zi).replace(")"," / .18)");c.fillRect(x1,M.t,x2-x1,ih);
+  c.strokeStyle=zc(zi);c.strokeRect(x1,M.t,x2-x1,ih)}
+ /* spectrum */
+ an.getFloatFrequencyData(fd);const nyq=ctx.sampleRate/2,sp=frozen||fd;
+ const sg=c.createLinearGradient(0,M.t,0,M.t+ih);sg.addColorStop(0,"#ff4fd855");sg.addColorStop(1,"#35e0ff08");
+ c.beginPath();c.moveTo(M.l,M.t+ih);
+ for(let x=M.l;x<=W-M.r;x+=2){const db=Math.max(-90,sp[Math.min(sp.length-1,Math.floor(iX(x)/nyq*sp.length))]||-90);
+  c.lineTo(x,M.t+ih-clamp((db+90)/80,0,1)*ih)}
+ c.lineTo(W-M.r,M.t+ih);c.fillStyle=sg;c.fill();
+ if(frozen){c.beginPath();for(let x=M.l;x<=W-M.r;x+=2){const db=Math.max(-90,fd[Math.min(fd.length-1,Math.floor(iX(x)/nyq*fd.length))]||-90),y=M.t+ih-clamp((db+90)/80,0,1)*ih;x===M.l?c.moveTo(x,y):c.lineTo(x,y)}
+  c.strokeStyle="#ffffffaa";c.lineWidth=1.2;c.stroke();c.lineWidth=1;c.fillStyle="#ffd24d";c.font="bold 11px Inter,sans-serif";c.textAlign="right";c.fillText("❄ FROZEN · white line = live",W-M.r-8,M.t+16)}
+ /* EQ curve */
+ tot.fill(0);
+ for(const b of B){b.node.getFrequencyResponse(fr,mg,ph);for(let i=0;i<N;i++)tot[i]+=20*Math.log10(mg[i])}
+ let mean=0;for(let i=0;i<N;i++)mean+=tot[i];mean/=N;
+ const mt=solo&&zi>=0?1:byp?lin(clamp(mean,-12,12)):1;
+ if(Math.abs(mt-lastMatch)>.002){match.gain.setTargetAtTime(mt,ctx.currentTime,.03);lastMatch=mt}
+ c.beginPath();for(let i=0;i<N;i++){const x=X(fr[i]),y=Y(byp?0:clamp(tot[i],-18,18));i?c.lineTo(x,y):c.moveTo(x,y)}
+ c.save();c.shadowColor="#35e0ff";c.shadowBlur=byp?0:14;c.strokeStyle=byp?"#555d78":"#35e0ff";c.lineWidth=2.5;if(byp)c.setLineDash([6,5]);c.stroke();c.restore();
+ c.lineTo(X(20000),Y(0));c.lineTo(X(20),Y(0));c.fillStyle="#35e0ff1a";if(!byp)c.fill();
+ /* nodes */
+ for(const b of B){const x=X(b.f),y=Y(b.fix?0:b.g),active=b===T&&zi<0;
+  c.save();c.shadowColor=b.c;c.shadowBlur=b===sel||b===hov?16:6;c.fillStyle=b.c;c.globalAlpha=byp||active?.35:1;
+  c.beginPath();c.arc(x,y,b===sel?9:7,0,7);c.fill();c.restore();
+  c.fillStyle="#021018";c.textAlign="center";c.font="bold 9px Inter,sans-serif";c.fillText(b.n,x,y+3)}
+ const tip=$("#tip");
+ if(hov){const x=X(hov.f),y=Y(hov.fix?0:hov.g);tip.style.display="block";
+  tip.textContent=`${hov.n}: ${hz(hov.f)} · ${hov.fix?"—":(hov.g>0?"+":"")+hov.g.toFixed(1)+" dB"} ${hov.fix?"· flat":"· Q "+hov.q.toFixed(2)}`;
+  tip.style.left=clamp(x+12,0,W-170)+"px";tip.style.top=Math.max(4,y-34)+"px"}
+ else if(frozen&&mx>=M.l&&mx<=W-M.r){const f=iX(mx),db=frozen[Math.min(frozen.length-1,Math.floor(f/nyq*frozen.length))];
+  tip.style.display="block";tip.textContent=hz(f)+" · "+(isFinite(db)?db.toFixed(0)+" dB":"no signal");tip.style.left=clamp(mx+12,0,W-130)+"px";tip.style.top=Math.max(4,my-30)+"px"}
+ else tip.style.display="none";
+ /* meter */
+ an.getFloatTimeDomainData(td);let pk=0;for(let i=0;i<td.length;i++){const a=Math.abs(td[i]);if(a>pk)pk=a}
+ hold=Math.max(pk,hold*.97);if(pk>=.985)clipUntil=now+1500;
+ const m=$("#meter").getContext("2d"),mw=260,db=v=>clamp((20*Math.log10(v+1e-9)+60)/60,0,1);
+ m.clearRect(0,0,mw,16);const mgd=m.createLinearGradient(0,0,mw,0);mgd.addColorStop(0,"#4dff9a");mgd.addColorStop(.7,"#ffd24d");mgd.addColorStop(1,"#ff3b4e");
+ m.fillStyle=mgd;m.fillRect(0,0,mw*db(pk),16);m.fillStyle="#fff";m.fillRect(mw*db(hold)-2,0,2,16);
+ $("#warn").textContent=now<clipUntil?"⚠ CLIPPING: lower Volume Boost or Master":"";
+ /* time */
+ if(buf&&!dragSeek){const p=pos();$("#seek").value=p/dur()*1000;$("#time").textContent=fmt(p)+" / "+fmt(dur())}}
+requestAnimationFrame(draw);
+})();
+</script>
+<script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body></html>
