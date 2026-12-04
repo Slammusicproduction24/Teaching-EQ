@@ -1,5 +1,5 @@
 /* Offline support. Bump VERSION whenever you update index.html so students get the new version. */
-const VERSION = "teaching-eq-v1";
+const VERSION = "slam-institute-v2";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", e => {

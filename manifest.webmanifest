@@ -1,13 +1,13 @@
 {
-  "name": "SLAM Music Production Teaching EQ",
-  "short_name": "Teaching EQ",
-  "description": "Practice EQ by ear: find and fix muddiness, harshness, sibilance and more.",
+  "name": "Slam Music Production Institute",
+  "short_name": "Slam Institute",
+  "description": "Interactive EQ and compressor lessons for music production students.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#090b11",
-  "theme_color": "#090b11",
+  "background_color": "#080a11",
+  "theme_color": "#080a11",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
